@@ -25,24 +25,38 @@ const P = {
   mama: { free: 4, gap: 4 },      // 推しのお母さん：最初の free 列は出ない。次までは gap 列あける（人数は会場ごとの mama）
   gin: { n: 3, every: .55, fall: [130, 170], r: 72, buff: 2.2, max: 6, rate: 1.3, min: .5 }, // 銀テープ：サビの頭で降る本数、間、落ちる速さ、つかめる近さ。1本で buff 秒（推しが見ている間だけ減る）、目が合う速さ rate 倍、顔が隠れていても min ぶんは見えている扱い
   point: { p: .38, min: 1.7, in: .3, out: .55, blink: .4 }, // 指さし：出る割合、その時の見ている長さ（最低）、腕が上がりきるまで、安全が終わってから向きを変えるまで、終わる前の点滅
+  truck: { sc: .34, y: 225, gone: .8, in: 1.1, look: 2.8, out: .9, rate: 1.25 }, // トロッコ：推しの大きさ、目の高さ、舞台からいなくなる秒、近づく・こっちを見る・去る秒、目が合う速さ
+  guard: { in: 1, d: [1.2, 1.8], out: .4 }, // 警備員：姿が見えてから見はじめるまで、見ている長さ、去る秒
+  wet: { L: 1.5, n: 1.6, fly: 1.35 }, // 雨の間：飛んだ人がすべる長さ、巻きこむ人数、飛ぶ勢い（何倍か）
+  ball: { fly: 1.7, from: .55, r: 80 },   // サインボール：飛んでくる秒数、その何割を過ぎたらつかめるか、つかめる近さ
+  fire: 2.6,                      // 花火：みんなが空を見上げている（暴れてもバレない）秒数。ラスサビの頭
   open: 3, openPlays: 5           // この列まで行くと次の会場が開く。または、この回数遊ぶと開く
 }
 
-// 会場。曲と場面の時刻は、下の SONGS（推しと会場ごと）で決まる
+// 会場。進むごとに、新しい要素が増えていく（前の会場の要素は、そのまま残る）
+//   ライブハウス＝のっぽ・肩車・推しの母・指さし → ホール＋同担・がっしり・古参・サインボール → アリーナ＋トロッコ・銀テープ → ドーム＋警備員・スマホ → 野外＋雨・花火
+// 曲と場面の時刻は、下の SONGS（推しと会場ごと）で決まる
 // look＝推しがこっちを向く：最初の時刻、次までの間、見ている長さ、落ちサビの長い1回
 // tele＝向く前の「！」の長さ（場面ごと）、fake＝だましの「！」が出る割合
-// mama＝推しのお母さんの人数
+// mama＝推しのお母さんの人数、ball＝サインボールの数、gin＝銀テープが降るか、truck＝トロッコの回数、guard＝警備員が来る回数、rain＝サビから雨が降り、ラスサビで上がるか、fire＝ラスサビの頭で花火が上がるか
+// nw＝この会場からの新しい要素（会場をえらぶ画面と、会場が開いた時に出す）
 // mix＝クセのある客：最初の free 列は出ない。そのあと1人ごとに p の割合で出て、1列ごとに up ずつ増え、max で止まる。w＝種類ごとの出やすさ
 const VENUES = [
-  { id: 'live', mama: 1, name: 'ライブハウス', cap: 'キャパ300', rows: 18, play: 30,
+  { id: 'live', mama: 1, name: 'ライブハウス', cap: 'キャパ300', rows: 18, play: 30, nw: 'のっぽ・肩車・推しの母',
     look: { first: [2.6, 3.2], gap: [1.5, 3], d: [1, 1.6], long: 3 }, tele: [.5, .42, .38, .36], fake: .35,
-    mix: { free: 3, p: .1, up: .02, max: .3, w: { tall: 4, kata: 2, dou: 3, gan: 2 } } },
-  { id: 'hall', mama: 2, name: 'ホール', cap: 'キャパ2000', rows: 26, play: 40,
+    mix: { free: 3, p: .1, up: .02, max: .3, w: { tall: 4, kata: 3 } } },
+  { id: 'hall', mama: 2, name: 'ホール', cap: 'キャパ2000', rows: 26, play: 40, ball: 1, nw: '同担・古参・サインボール',
     look: { first: [2.4, 3], gap: [1.4, 2.8], d: [1, 1.6], long: 3.2 }, tele: [.46, .4, .36, .34], fake: .45,
-    mix: { free: 2, p: .16, up: .02, max: .4, w: { tall: 3, kata: 3, dou: 3, gan: 3 } } },
-  { id: 'dome', mama: 3, name: 'ドーム', cap: 'キャパ5万', rows: 34, play: 50,
+    mix: { free: 2, p: .16, up: .02, max: .4, w: { tall: 3, kata: 2, dou: 4, gan: 3, old: 4 } } },
+  { id: 'arena', mama: 2, name: 'アリーナ', cap: 'キャパ1万', rows: 30, play: 46, ball: 1, gin: true, truck: 1, nw: 'トロッコ・銀テープ',
+    look: { first: [2.3, 2.9], gap: [1.4, 2.7], d: [1, 1.6], long: 3.2 }, tele: [.45, .39, .35, .33], fake: .5,
+    mix: { free: 2, p: .18, up: .02, max: .42, w: { tall: 3, kata: 3, dou: 3, gan: 3, old: 3 } } },
+  { id: 'dome', mama: 3, name: 'ドーム', cap: 'キャパ5万', rows: 33, play: 50, ball: 1, gin: true, truck: 1, guard: 3, nw: '警備員・スマホで撮る人',
     look: { first: [2.2, 2.8], gap: [1.3, 2.6], d: [1, 1.5], long: 3.4 }, tele: [.44, .38, .34, .32], fake: .55,
-    mix: { free: 2, p: .22, up: .02, max: .5, w: { tall: 3, kata: 3, dou: 4, gan: 4 } } }
+    mix: { free: 2, p: .22, up: .02, max: .5, w: { tall: 2, kata: 2, dou: 3, gan: 3, old: 2, cam: 5 } } },
+  { id: 'field', mama: 3, name: '野外', cap: 'キャパ7万', rows: 38, play: 59, ball: 1, gin: true, truck: 2, guard: 3, rain: true, fire: true, nw: '雨・花火',
+    look: { first: [2.2, 2.8], gap: [1.3, 2.6], d: [1, 1.5], long: 3.4 }, tele: [.44, .38, .34, .32], fake: .55,
+    mix: { free: 2, p: .24, up: .02, max: .5, w: { tall: 2, kata: 3, dou: 3, gan: 3, old: 3, cam: 4 } } }
 ]
 
 // クセのある客。tag＝背中の名札、grow＝体の大きさ、up＝頭の高さ、wide＝横はば、ko＝飛ばした時に数える人数
@@ -50,7 +64,9 @@ const KINDS = {
   tall: { tag: 'のっぽ', grow: 1.14, up: 30 },        // 顔がよく隠れる
   kata: { tag: '肩車', grow: 1.06, up: 14, ko: 2 },   // 飛ばすと2人ぶん
   dou: { tag: '同担' },                               // 残っていると、目線を持っていかれる
-  gan: { tag: 'がっしり', wide: 1.3 },                // 横にはじいても動かない。上にはじく
+  gan: { tag: 'がっしり', wide: 1.3 },                // 横にはじいても動かない。上にはじく（雨の間は、すべるので横でも飛ぶ）
+  old: { tag: '古参' },                               // 1回目は語り出すだけ。2回目で飛ぶ（ドミノなら1回で飛ぶ）
+  cam: { tag: '撮影中' },                             // スマホを推しの顔の前に出してくる
   mama: { tag: '推しの母' }                           // 人をぶつけたら、その場で出禁。どかさなくても進める
 }
 
@@ -63,12 +79,16 @@ const SONGS = {
   g: {
     live: { file: 'green', off: 0, bpm: 136, at: [9.0, 20.92, 26.9], name: 'Green Stage', by: 'Anonyment' },
     hall: { file: 'elepf', off: 0, bpm: 136, at: [10.46, 27.96, 36.96], name: 'エレクトロパフォーマンス', by: 'マニーラ' },
-    dome: { file: 'groovy', off: 0, bpm: 139.7, at: [10.46, 34.37, 40.34], name: 'Groovy High', by: 'modus' }
+    arena: { file: 'raver', off: 0, bpm: 135, at: [8.9, 32.02, 37.35], name: 'Raver Mania', by: 'MFP【Marron Fields Production】' },
+    dome: { file: 'groovy', off: 0, bpm: 139.7, at: [10.46, 34.37, 40.34], name: 'Groovy High', by: 'modus' },
+    field: { file: 'cefiro', off: 0, bpm: 129, at: [11.18, 40.95, 48.39], name: 'Cefiro', by: 'SHUNTA' }
   },
   g2: {
     live: { file: 'idol', off: 2.165, bpm: 160.6, at: [8.97, 20.92, 26.9], name: 'アイドルです！', by: 'マニーラ' },
     hall: { file: 'mezase', off: 0, bpm: 172.3, at: [10.46, 23.81, 31.96], name: '目指せ！KIRAKIRAアイドル！', by: 'Phalene' },
-    dome: { file: 'jpidol', off: 0, bpm: 172.3, at: [9.8, 33.75, 43.9], name: 'Japanese Idols Song', by: '石屋' }
+    arena: { file: 'kirakira', off: 0, bpm: 160, at: [9.02, 27.02, 33.02], name: 'キラキラアイドル', by: 'カピバラっ子' },
+    dome: { file: 'jpidol', off: 0, bpm: 172.3, at: [9.8, 33.75, 43.9], name: 'Japanese Idols Song', by: '石屋' },
+    field: { file: 'dokidoki', off: 0, bpm: 143, at: [10.09, 36.94, 43.65], name: '恋はドキドキ、大騒ぎ！', by: 'こばっと' }
   }
 }
 
@@ -80,9 +100,11 @@ const WHO = [[.55, '今のは、<br>絶対わたし。'], [.3, 'たぶん、<br>
 
 // 結果の肩書き。上から順に、当てはまった最初の1つ
 // mama＝推しのお母さんを飛ばした, gin＝つかんだ銀テープ, sneak＝指さしの間にこっそり飛ばした人数
+// rob＝人からうばったサインボール, ball＝手に入れたサインボール, guard＝最後に見つかったのが警備員か, cam＝飛ばしたスマホの人数, wet＝雨の中で飛ばした人数
 // s＝{ r:目が合った割合, look:秒, ko:飛ばした人数, seen:見られた回数, fansa:ファンサの回数, close:ギリギリの回数, row:着いた列, rows:会場の列の数, front:最前列か, kicked:ドン引きか }
 const BADGES = [
   [s => s.mama, '親の顔が見たい'],
+  [s => s.kicked && s.guard, '警備員の顔なじみ'],
   [s => s.kicked && s.ko >= s.rows * 2.2, '厄介オタク'],
   [s => s.kicked, '現行犯'],
   [s => s.front && s.seen === 0 && s.r >= .55, '推しに認知されてる人'],
@@ -90,7 +112,10 @@ const BADGES = [
   [s => s.close >= 5, 'ギリギリを生きる人'],
   [s => s.fansa >= 3, 'ファンサ泥棒'],
   [s => s.sneak >= 5, 'どさくさの達人'],
-  [s => s.gin >= 4, '銀テープ長者'],
+  [s => s.rob, 'サインボール泥棒'],
+  [s => s.gin >= 6, '銀テープ長者'],
+  [s => s.cam >= 12, '撮影を許さない人'],
+  [s => s.wet >= 140, '雨の日の暴れん坊'],
   [s => s.seen === 2, 'あと1回でアウトだった人'],
   [s => s.ko >= s.rows * 3.5, '人間ボウリング'],
   [s => s.front, '最前の番人'],
@@ -104,6 +129,8 @@ const TEXT = {
   tag: '#今の絶対わたし',
   fly: ['あーれー！', 'きゃー！', 'なんでー！', 'うそー！'],
   steal: '今、私見た！！',
+  old: ['昔はもっと近かった', 'デビュー前から見てる', 'この曲、初披露の時はね', '最近の客は…'], ball: '取ったー！',
+  cam: 'スマホがー！', steal2: '今の、撮れた！！', guard: 'お客さま？',
   point: 'そこの君！', kya: ['キャー！！', 'わたし！？', 'こっち！！'], mama: '母さん！？',
   how: ['推しがよそ見 → 前の人を<b>シュッとはじく</b>', '推しがこっちを見た → <b>連打</b>で力をためる', '暴れているところを<b>3回</b>見られたら、おしまい']
 }
