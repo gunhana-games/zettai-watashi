@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>今の、絶対わたし。｜推しの前では天使、うしろでは鬼</title>
+<title>今の、絶対わたし。｜アイドル現場あるあるゲーム</title>
 <meta name="description" content="推しがよそ見のあいだに前の人をはじき飛ばして、最前列へ。こっちを向いたら、いい子の顔でペンライト。30秒で遊べるアイドル現場あるあるゲーム。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="今の、絶対わたし。">
-<meta property="og:description" content="推しの前では天使、うしろでは鬼。30秒で遊べるアイドル現場あるあるゲーム。">
+<meta property="og:description" content="オタクをどけて、推しと目が合うゲーム。30秒で遊べます。">
 <meta property="og:url" content="https://gunhana.com/zettai-watashi/">
 <meta property="og:image" content="https://gunhana.com/zettai-watashi/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="今の、絶対わたし。">
-<meta name="twitter:description" content="推しの前では天使、うしろでは鬼。30秒で遊べるアイドル現場あるあるゲーム。">
+<meta name="twitter:description" content="オタクをどけて、推しと目が合うゲーム。30秒で遊べます。">
 <meta name="twitter:image" content="https://gunhana.com/zettai-watashi/ogp.png">
 <link rel="icon" href="icon.png">
 <style>
@@ -116,7 +116,7 @@ body{display:grid;place-items:center;font-family:"Hiragino Maru Gothic ProN","BI
 <button id="mute" aria-label="音のオン・オフ">音</button>
 <div class="t" id="over"></div>
 </div>
-<script src="scenes.js?v=14"></script>
+<script src="scenes.js?v=15"></script>
 <script src="audio.js?v=2"></script>
 <script>
 const $=id=>document.getElementById(id),rnd=(a,b)=>a+Math.random()*(b-a),cl=(v,a,b)=>Math.max(a,Math.min(b,v))
@@ -386,9 +386,9 @@ const links=x=>'<div class="links"><a href="'+TEXT.site+'">ほかのゲームも
 const rowName=r=>r===1?'最前列':r+'列目'
 let note=''
 function title(){S.on=false;const b=SV.best[V.id]
- const n=note||(b?'じぶんの記録：天使 '+b.look.toFixed(2)+'秒・鬼 '+b.ko+'人・'+rowName(b.row):'推しと、推しの色をえらべます');note=''
+ const n=note||(b?'じぶんの記録：目が合った '+b.look.toFixed(2)+'秒・どけた '+b.ko+'人・'+rowName(b.row):'推しと、推しの色をえらべます');note=''
  $('over').style.display='flex'
- $('over').innerHTML='<div class="lead">アイドル現場あるあるゲーム</div><div class="logo">今の、<br>絶対わたし。</div><div class="sub">推しの前では天使、うしろでは鬼。</div>'+
+ $('over').innerHTML='<div class="lead">アイドル現場あるあるゲーム</div><div class="logo">今の、<br>絶対わたし。</div><div class="sub">オタクをどけて、推しと目が合うゲーム。</div>'+
   '<div class="how">'+TEXT.how.map(s=>'<div>'+s+'</div>').join('')+'</div>'+
   '<div class="row">'+VENUES.map((w,i)=>'<button class="vn'+(w===V?' on':'')+(isOpen(i)?'':' lock')+'" data-act="venue" data-v="'+i+'">'+w.name+'<small>'+(isOpen(i)?w.rows+'列・'+w.play+'秒':'まだ入れない')+'</small></button>').join('')+'</div>'+
   '<div class="row">'+OSHIS.map((x,i)=>'<button class="os'+(i===SV.oi?' on':'')+'" data-act="oshi" data-v="'+i+'"><img src="'+x[1]+'_front.webp?v=2" alt="">'+x[0]+'</button>').join('')+'</div>'+
@@ -407,13 +407,13 @@ function end(){S.on=false;S.gr=null
  if(nx&&!SV.open[nx.id]&&(S.R<=P.open||SV.plays[V.id]>=P.openPlays)){SV.open[nx.id]=true;nv='<div class="newv">「'+nx.name+'」に入れるようになった！</div>'}
  keep()
  if(!S.kicked)play('jajean',.5)
- const share=(S.mama?'推しのお母さんを吹っ飛ばして、出禁になりました。':S.kicked?'推しにドン引きされました。':'推しが見ていたのは「'+who.replace('<br>','')+'」')+'\n'+V.name+'で'+rowName(S.R)+'まで。推しの前では天使'+S.look.toFixed(2)+'秒、うしろでは鬼'+S.ko+'人（'+badge+'）\n'+TEXT.tag+'\n'+TEXT.url
+ const share=(S.mama?'推しのお母さんを吹っ飛ばして、出禁になりました。':S.kicked?'推しにドン引きされました。':'推しが見ていたのは「'+who.replace('<br>','')+'」')+'\n'+V.name+'で'+rowName(S.R)+'まで。目が合った'+S.look.toFixed(2)+'秒、どけたオタク'+S.ko+'人（'+badge+'）\n'+TEXT.tag+'\n'+TEXT.url
  $('over').style.display='flex'
  const d=new Date(),day=d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()+'　'+V.name+'・'+(S.R===1?'最前列':S.R+'列目')
  $('over').innerHTML='<div class="lead">'+(S.mama?'推しのお母さんを、吹っ飛ばしました':S.kicked?'暴れているところを、'+P.seenMax+'回見られました':'推しが見ていたのは')+'</div>'+
   '<div class="cheki'+(S.kicked?' ng':'')+'"><div class="ph"><img src="'+OSHIS[SV.oi][1]+(S.kicked?'_turn':'_wink')+'.webp?v=2'+'" alt=""></div><div class="badge">'+badge+'</div>'+
   '<div class="who"><span>'+(S.mama?'出禁':S.kicked?'ドン引き':who.replace('<br>','</span><br><span>'))+'</span></div><div class="day">'+day+'</div></div><table>'+
-  row('推しの前では','天使 <em>'+S.look.toFixed(2)+'</em>秒'+(rec?' 新記録！':''))+row('うしろでは','鬼 <em>'+S.ko+'</em>人')+
+  row('推しと目が合った','<em>'+S.look.toFixed(2)+'</em>秒'+(rec?' 新記録！':''))+row('どけたオタク','<em>'+S.ko+'</em>人')+
   row('推しに見られた',S.seen+'回')+row('ファンサ・銀テープ',S.fansa+'回・'+S.gin+'本')+row('たどり着いた場所',V.name+'・'+(S.R===1?'最前列！':S.R+'列目'))+'</table>'+nv+
   '<div class="row"><button class="b1" data-act="start">もう一度</button></div>'+
   '<div class="row"><a class="go2" href="https://x.com/intent/post?text='+encodeURIComponent(share)+'" target="_blank" rel="noopener">Xでシェア</a><button class="go2" data-act="title">会場をえらぶ</button></div>'+

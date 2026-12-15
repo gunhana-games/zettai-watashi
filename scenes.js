@@ -83,9 +83,9 @@ const WHO = [[.55, '今のは、<br>絶対わたし。'], [.3, 'たぶん、<br>
 // s＝{ r:目が合った割合, look:秒, ko:飛ばした人数, seen:見られた回数, fansa:ファンサの回数, close:ギリギリの回数, row:着いた列, rows:会場の列の数, front:最前列か, kicked:ドン引きか }
 const BADGES = [
   [s => s.mama, '親の顔が見たい'],
-  [s => s.kicked && s.ko >= s.rows * 2.2, '暴れすぎた鬼'],
+  [s => s.kicked && s.ko >= s.rows * 2.2, '厄介オタク'],
   [s => s.kicked, '現行犯'],
-  [s => s.front && s.seen === 0 && s.r >= .55, '天使の顔をした鬼'],
+  [s => s.front && s.seen === 0 && s.r >= .55, '推しに認知されてる人'],
   [s => s.seen === 0 && s.ko >= s.rows * 1.6, '完全犯罪'],
   [s => s.close >= 5, 'ギリギリを生きる人'],
   [s => s.fansa >= 3, 'ファンサ泥棒'],
