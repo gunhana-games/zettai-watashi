@@ -475,7 +475,7 @@ function end(){S.on=false;S.gr=null;rainSnd(0)
   row(V.guard?'推しと警備員に見られた':'推しに見られた',S.seen+'回')+(V.gin?row('ファンサ・銀テープ',S.fansa+'回・'+S.gin+'本'):row(V.ball?'ファンサ・サインボール':'ファンサ',S.fansa+'回'+(V.ball?'・'+S.got+'個':'')))+row('たどり着いた場所',V.name+'・'+(S.R===1?'最前列！':S.R+'列目'))+'</table>'+nv+
   '<div class="row"><button class="b1" data-act="start">もう一度</button></div>'+
   '<div class="row"><a class="go2" href="https://x.com/intent/post?text='+encodeURIComponent(share)+'" target="_blank" rel="noopener">Xでシェア</a><button class="go2" data-act="title">会場をえらぶ</button></div>'+
-  links(true)+'<div class="cred">今の、絶対わたし。　gunhana.com/zettai-watashi</div>'
+  links(true)+'<div data-gh-support></div><div class="cred">今の、絶対わたし。　gunhana.com/zettai-watashi</div>'
  lock=performance.now()+800}
 let lock=0
 let busy=false
@@ -788,4 +788,5 @@ Promise.all(OSHIS.flatMap((x,o)=>['front','turn','point','wink'].map(k=>load(o,k
 })();
 </script>
 <!-- アクセス解析ここまで -->
+<script src="https://gunhana.com/gunhana-support.js" defer></script>
 </body></html>
