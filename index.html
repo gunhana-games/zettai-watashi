@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
-<script src="lang/lang.js?v=c328fbe"></script><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<script src="lang/lang.js?v=c022a35"></script><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>今の、絶対わたし。｜アイドル現場あるあるゲーム</title>
 <meta name="description" content="推しがよそ見のあいだに前の人をはじき飛ばして、最前列へ。こっちを向いたら、いい子の顔でペンライト。30秒で遊べるアイドル現場あるあるゲーム。">
 <meta property="og:type" content="website">
@@ -312,7 +312,7 @@ a.gh-howto-open{cursor:pointer;white-space:nowrap;}
 <div class="t" id="over"></div>
 <div hidden><div id="lang" data-gh-lang></div></div>
 </div>
-<script src="scenes.js?v=17"></script>
+<script src="scenes.js?v=18"></script>
 <script src="audio.js?v=2"></script>
 <script>
 const $=id=>document.getElementById(id),rnd=(a,b)=>a+Math.random()*(b-a),cl=(v,a,b)=>Math.max(a,Math.min(b,v))
@@ -661,7 +661,7 @@ function title(){S.on=false;rainSnd(0);const L=lvl(),mv=MVENUES[0]
  const b=(isM(V)?MB:SV).best[V.id],old=scr==='title'&&$('over').querySelector('[data-gh-member]'),y=scr==='title'?$('over').scrollTop:0;setLight()
  const n=note||(b?'じぶんの記録：目が合った '+b.look.toFixed(2)+'秒・どけた '+b.ko+'人・'+rowName(b.row):'推しと、推しの色をえらべます');note=''
  $('over').style.display='flex'
- $('over').innerHTML='<div id="langAt"></div><div class="lead">アイドル現場あるあるゲーム</div><div class="logo">今の、<br>絶対わたし。</div><div class="sub">オタクをどけて、推しと目が合うゲーム。</div>'+
+ $('over').innerHTML='<div data-gh-member data-gh-top></div><div class="gh-top-sp"></div><div id="langAt"></div><div class="lead">アイドル現場あるあるゲーム</div><div class="logo">今の、<br>絶対わたし。</div><div class="sub">オタクをどけて、推しと目が合うゲーム。</div>'+
   '<div class="how">'+TEXT.how.map(s=>'<div>'+s+'</div>').join('')+'</div>'+
   '<div class="row vs">'+VENUES.map((w,i)=>'<button class="vn'+(w===V?' on':'')+(isOpen(i)?'':' lock')+'" data-act="venue" data-v="'+i+'">'+w.name+'<small>'+(isOpen(i)?w.rows+'列・'+w.play+'秒':'まだ…')+'</small></button>').join('')+'</div>'+
   '<button class="vn mb'+(V===mv?' on':'')+'" data-act="mall">モールのリリイベ<small>'+mv.rows+'列・'+mv.play+'秒</small><span class="mk">★ '+(L>=2?'メンバー':'メンバー限定')+'</span></button>'+
@@ -670,7 +670,7 @@ function title(){S.on=false;rainSnd(0);const L=lvl(),mv=MVENUES[0]
   '<div class="note">'+n+'</div>'+
   '<div class="row chips">'+COLORS.map((c,i)=>'<button class="chip'+(i===SV.ci?' on':'')+'" style="background:'+c[1]+'" data-act="color" data-v="'+i+'" aria-label="推しの色 '+c[0]+'"></button>').join('')+'</div>'+
   '<div class="row lts">'+LIGHTS.map((x,i)=>'<button class="lt'+(i===light()?' on':'')+(x[1]>L?' lk':'')+'" data-act="light" data-v="'+i+'" aria-label="ペンライトの形 '+x[0]+(x[1]>L?'（月額メンバー限定）':'')+'"><svg viewBox="-55 -55 110 110"><use href="#ps'+i+'" fill="var(--oshi)" stroke="var(--oshi)" stroke-width="10" stroke-linejoin="round"/><use href="#ps'+i+'" fill="#fff" opacity=".85" transform="scale(.5)"/></svg>'+(x[1]>L?'<i>★</i>':'')+'</button>').join('')+'</div>'+
-  '<button class="b1" data-act="start">はじめる</button>'+links(false)+'<div data-gh-member></div><div class="cred">BGM：'+song().by+'「'+song().name+'」（OpenTracks）　効果音：効果音ラボ・Kenney</div>'
+  '<button class="b1" data-act="start">はじめる</button>'+links(false)+'<div class="cred">BGM：'+song().by+'「'+song().name+'」（OpenTracks）　効果音：効果音ラボ・Kenney</div>'
  $('langAt').replaceWith(LANG) // 言葉のえらぶボタンも、同じ物を使い回す
  if(old)$('over').querySelector('[data-gh-member]').replaceWith(old) // 合言葉の欄は、作り直さずに使い回す（打ちかけの文字と案内を消さない）
  $('over').scrollTop=y;scr='title'
